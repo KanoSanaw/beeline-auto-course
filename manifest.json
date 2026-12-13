@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Beeline 自动刷课助手",
+  "version": "1.0.6",
+  "description": "针对 www.beeline-ai.com 课程页的个人学习辅助工具，可自动完成已开放的视频/音频课件。",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.beeline-ai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.beeline-ai.com/myBank/courseResearch",
+        "https://www.beeline-ai.com/student/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
